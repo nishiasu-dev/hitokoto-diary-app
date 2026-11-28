@@ -69,14 +69,21 @@ section {
         gap: 0px;
         align-items: center;
 
-        input {
-          width: 85%;
+        .memberName {
+          width: 80%;
           padding: 0px 10px;
           margin: 3px;
+          margin-right: 0;
           border: none;
           border-radius: 10px 0 0 10px;
           font-size: 14px;
           height: 2em;
+        }
+        .colorPicker{
+          width: 5%;
+          border: none;
+          background: #fff;
+
         }
         button {
           width: 15%;

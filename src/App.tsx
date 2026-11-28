@@ -13,10 +13,17 @@ type DiaryEntry = {
   id: string;
   date: string;
   memberId: string;
+  memberName: string;
   text: string;
 };
 
-const defaultMembers = [
+type Member = {
+  id: string;
+  name: string;
+  color: string;
+};
+
+const defaultMembers: Member[] = [
   {
     id: 'member-1',
     name: 'わたし',
@@ -58,24 +65,24 @@ function App() {
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
 
   //「2026-10-07」という形式。初期値は今日
-  const [selectedDate, setSelectedDate] = useState(
+  const [selectedDate, setSelectedDate] = useState<string>(
     `${todayYear}-${String(todayMonth + 1).padStart(2, '0')}-${String(todayDate).padStart(2, '0')}`,
   );
 
   const [selectedYear, selectedMonth, selectedDay] = selectedDate.split('-');
   //「2026年10月7日」形式にするためだけの変数（月・日付は0を省くため数値化）
 
-  const [members, setMembers] = useState(defaultMembers);
-  const [isMembersLoaded, setIsMembersLoaded] = useState(false);
+  const [members, setMembers] = useState<Member[]>(defaultMembers);
+  const [isMembersLoaded, setIsMembersLoaded] = useState<boolean>(false);
 
-  const [newMember, setNewMember] = useState('');
+  const [newMember, setNewMember] = useState<string>('');
 
   //↓カラーの情報を持たせたかったのでオブジェクト化（ついでにidの情報も）
   const [selectedMember, setSelectedMember] = useState(members[0].id);
   const [inputText, setInputText] = useState('');
 
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
-  const [isEntriesLoaded, setIsEntriesLoaded] = useState(false);
+  const [isEntriesLoaded, setIsEntriesLoaded] = useState<boolean>(false);
 
   // ------------------------------
 
@@ -91,7 +98,7 @@ function App() {
   const lastDay = new Date(currentYear, currentMonth + 1, 0).getDay();
 
   //★★ここからカレンダー生成処理！まずは空のcalendarCells配列生成
-  const calendarCells = [];
+  const calendarCells: React.ReactNode[] = [];
 
   //初日の曜日をもとに空白セルを生成、calendarCellsにプッシュ
   for (let i = 0; i < firstDay; i++) {
@@ -155,14 +162,14 @@ function App() {
   useEffect(() => {
     const loadedEntries = localStorage.getItem('localEntries');
     if (loadedEntries) {
-      setEntries(JSON.parse(loadedEntries));
+      setEntries(JSON.parse(loadedEntries) as DiaryEntry[]);
     }
     setIsEntriesLoaded(true);
 
     //初期読み込み時、ローカルストレージにmembersがあったら呼び出す
     const loadedMembers = localStorage.getItem('localMembers');
     if (loadedMembers) {
-      setMembers(JSON.parse(loadedMembers));
+      setMembers(JSON.parse(loadedMembers) as Member[]);
     }
     setIsMembersLoaded(true);
   }, []);
@@ -204,12 +211,21 @@ function App() {
     alert('メンバーを削除したよ！');
   };
 
+  //メンバーの色変更処理
+  const handleChangeColor = (id:string, newColor:string) => {
+    setMembers((prevMembers) =>
+      prevMembers.map((member) => (member.id === id ? { ...member, color: newColor } : member)),
+    );
+  };
+
   //初期読み込み時＆entries更新時にローカルストレージに自動保存
   useEffect(() => {
     if (!isEntriesLoaded) return;
 
     localStorage.setItem('localEntries', JSON.stringify(entries));
   }, [entries, isEntriesLoaded]);
+
+  const selectedMemberData = members.find((member) => member.id === selectedMember);
 
   //日記保存処理！
   const handleSave = () => {
@@ -228,6 +244,7 @@ function App() {
         id: crypto.randomUUID(),
         date: selectedDate,
         memberId: selectedMember,
+        memberName: selectedMemberData ? selectedMemberData.name : '不明なメンバー',
         text: inputText.trim(),
       },
     ]);
@@ -271,7 +288,15 @@ function App() {
             <ul>
               {members.map((member) => (
                 <li key={member.id}>
-                  <input type='text' value={member.name} />
+                  <input className='memberName' type='text' value={member.name} />
+                  <input
+                    className='colorPicker'
+                    type='color'
+                    value={member.color}
+                    onChange={(event) => {
+                      handleChangeColor(member.id, event.target.value);
+                    }}
+                  />
                   <button onClick={() => handleDeleteMember(member.id)}>削除</button>
                 </li>
               ))}
@@ -466,7 +491,7 @@ function App() {
                     borderLeft: `5px solid ${member ? member.color : '#cccccc'}`,
                   }}
                 >
-                  <h3>{member ? member.name : '不明なメンバー'}</h3>
+                  <h3>{entry.memberName ? entry.memberName : '不明なメンバー'}</h3>
                   <p>{entry.text}</p>
                 </div>
               );
