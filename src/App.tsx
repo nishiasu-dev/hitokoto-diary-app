@@ -212,7 +212,7 @@ function App() {
   };
 
   //メンバーの色変更処理
-  const handleChangeColor = (id:string, newColor:string) => {
+  const handleChangeColor = (id: string, newColor: string) => {
     setMembers((prevMembers) =>
       prevMembers.map((member) => (member.id === id ? { ...member, color: newColor } : member)),
     );
@@ -286,9 +286,10 @@ function App() {
           </summary>
           <div className='membersList'>
             <ul>
+              {/*ゆくゆくはメンバー名編集つけたいので、その時はreadOnly外す*/}
               {members.map((member) => (
                 <li key={member.id}>
-                  <input className='memberName' type='text' value={member.name} />
+                  <input className='memberName' type='text' value={member.name} readOnly />
                   <input
                     className='colorPicker'
                     type='color'

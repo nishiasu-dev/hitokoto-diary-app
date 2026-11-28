@@ -81,6 +81,7 @@ section {
         }
         .colorPicker{
           width: 5%;
+          min-width: 25px;
           border: none;
           background: #fff;
 
