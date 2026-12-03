@@ -257,7 +257,15 @@ function App() {
     return entry.date === selectedDate;
   });
   console.log(newMember);
-  //console.log(dayEntries);
+
+  //日記削除機能
+  const handleDeleteDiary = (id: string) => {
+    const result = confirm('本当にこの日記を削除する？');
+    if (!result) return;
+
+    setEntries((prevEntries) => prevEntries.filter((entry) => id !== entry.id));
+    alert('日記を削除したよ！');
+  };
 
   return (
     <>
@@ -325,142 +333,6 @@ function App() {
         </div>
 
         <div className='calendarBody'>{calendarCells}</div>
-
-        {/*<p>▲▲▲</p>
-
-        <div className="calendarBody">
-          <div className="noDay"></div>
-          <div className="noDay"></div>
-          <div className="day">
-            <span className="num">1</span>
-            <div className="dot-box">
-              <span className="dot" style={{ background: "#ff6b6b" }}></span>
-              <span className="dot" style={{ background: "#4da6ff" }}></span>
-              <span className="dot" style={{ background: "#51cf66" }}></span>
-              <span className="dot" style={{ background: "#b197fc" }}></span>
-              <span className="dot" style={{ background: "#ffa94d" }}></span>
-            </div>
-          </div>
-          <div className="day selectedDate">
-            <span className="num">2</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">3</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">4</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">5</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">6</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">7</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">8</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">9</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">10</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">11</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">12</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">13</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">14</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">15</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">16</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">17</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">18</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">19</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">20</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">21</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">22</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">23</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">24</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">25</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">26</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">27</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">28</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">29</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="day">
-            <span className="num">30</span>
-            <div className="dot-box"></div>
-          </div>
-          <div className="noDay"></div>
-          <div className="noDay"></div>
-          <div className="noDay"></div>
-        </div>*/}
       </section>
 
       <section className='showDiary'>
@@ -493,22 +365,14 @@ function App() {
                   }}
                 >
                   <h3>{entry.memberName ? entry.memberName : '不明なメンバー'}</h3>
-                  <p>{entry.text}</p>
+                  <div className='myDiaryTxt'>
+                    <p>{entry.text}</p>
+                    <button onClick={() => handleDeleteDiary(entry.id)}>削除</button>
+                  </div>
                 </div>
               );
             })
           )}
-          {/*<p>▲▲▲</p>
-          <div className="myDiary" style={{borderLeft: "#d53d45 solid 5px"}}>
-            <h3>わたし</h3>
-            <p>
-              ここにこうやって日記を書くんだよ！ここにこうやって日記を書くんだよ！！
-            </p>
-          </div>
-          <div className="myDiary" style={{borderLeft: "#3d7fd5 solid 5px"}}>
-            <h3>パパ</h3>
-            <p>今日も家ではゆっくりしてたのう〜</p>
-          </div>*/}
         </div>
       </section>
     </>
