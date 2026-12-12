@@ -180,13 +180,28 @@ section {
 .writingBox {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1.5fr 1fr;
+  grid-template-rows: 3em 2em 1fr 2em;
   gap: 3px;
-  max-height: 200px;
+  /*max-height: 200px;*/
+  align-items: center;
 
   h2 {
-    grid-column: 1/6;
+    grid-column: 1/4;
     grid-row: 1/2;
+  }
+  .toToday {
+    grid-column: 4/6;
+    grid-row: 1/2;
+    height: 2em;
+
+    button {
+      display: block;
+      width: fit-content;
+      margin-left: auto;
+      height: 2em;
+      border: none;
+      border-radius: 5px;
+    }
   }
   #member {
     grid-column: 1/6;
@@ -194,6 +209,7 @@ section {
     border: #bcecd5 solid 1px;
     border-radius: 10px;
     background: #fff;
+    height: 2em;
   }
   .newDiary {
     grid-column: 1/6;
@@ -201,6 +217,7 @@ section {
     border: #bcecd5 solid 1px;
     border-radius: 10px;
     background: #fff;
+    min-height: 50px;
   }
   #diarySaveBtn {
     grid-column: 2/5;
@@ -209,6 +226,7 @@ section {
     background: #bcecd5;
     border-radius: 5px;
     box-shadow: #91c1a9 0px 2px 0px;
+    height: 2em;
   }
 }
 
@@ -224,11 +242,12 @@ section {
       .myDiaryTxt {
         display: grid;
         grid-template-columns: 1fr 50px;
-        gap: 0 20px;
+        gap: 0 15px;
         P {
           margin: 0 0 10px;
         }
         button {
+          height: 2em;
           border: none;
           border-radius: 5px;
         }

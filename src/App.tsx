@@ -52,12 +52,12 @@ const defaultMembers: Member[] = [
 ];
 
 //▼ App開始
-
 function App() {
   const today = new Date();
   const todayYear = today.getFullYear();
   const todayMonth = today.getMonth();
   const todayDate = today.getDate();
+  const todayString = `${todayYear}-${String(todayMonth + 1).padStart(2, '0')}-${String(todayDate).padStart(2, '0')}`;
 
   // ------------------------------
 
@@ -65,9 +65,7 @@ function App() {
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
 
   //「2026-10-07」という形式。初期値は今日
-  const [selectedDate, setSelectedDate] = useState<string>(
-    `${todayYear}-${String(todayMonth + 1).padStart(2, '0')}-${String(todayDate).padStart(2, '0')}`,
-  );
+  const [selectedDate, setSelectedDate] = useState<string>(todayString);
 
   const [selectedYear, selectedMonth, selectedDay] = selectedDate.split('-');
   //「2026年10月7日」形式にするためだけの変数（月・日付は0を省くため数値化）
@@ -158,6 +156,16 @@ function App() {
     // console.log(selectedDate);
   };
 
+  //選択日が今日か否か判定
+  const isToday = selectedDate === todayString;
+
+  //今日に戻るボタンの処理
+  const handleToToday = () => {
+    setSelectedDate(todayString);
+    setCurrentYear(today.getFullYear());
+    setCurrentMonth(today.getMonth());
+  };
+
   //初期読み込み時、ローカルストレージにentriesがあったら呼び出す
   useEffect(() => {
     const loadedEntries = localStorage.getItem('localEntries');
@@ -208,7 +216,7 @@ function App() {
     if (!result) return;
 
     setMembers((prevMembers) => prevMembers.filter((member) => id !== member.id));
-    alert('メンバーを削除したよ！');
+    //alert('メンバーを削除したよ！');
   };
 
   //メンバーの色変更処理
@@ -264,7 +272,7 @@ function App() {
     if (!result) return;
 
     setEntries((prevEntries) => prevEntries.filter((entry) => id !== entry.id));
-    alert('日記を削除したよ！');
+    //alert('日記を削除したよ！');
   };
 
   return (
@@ -274,6 +282,14 @@ function App() {
       </header>
       <section className='writingBox'>
         <h2>{displayDate}に書く</h2>
+        {!isToday ? (
+          <div className='toToday'>
+            <button onClick={handleToToday}>↻今日に戻る</button>
+          </div>
+        ) : (
+          ''
+        )}
+
         <select value={selectedMember} name='member' id='member' onChange={(e) => setSelectedMember(e.target.value)}>
           {members.map((member) => (
             <option value={member.id} key={member.id}>
@@ -338,7 +354,7 @@ function App() {
       <section className='showDiary'>
         <h2>{displayDate}の日記</h2>
 
-        <div className='diaryFilter'>
+        {/*<div className='diaryFilter'>
           <p>表示フィルター</p>
           <select name='filter' id='filter'>
             <option value='わたし'>わたし</option>
@@ -347,7 +363,7 @@ function App() {
             <option value='ゆうくん'>ゆうくん</option>
             <option value='なっちゃん'>なっちゃん</option>
           </select>
-        </div>
+        </div>*/}
 
         <div className='diary'>
           {dayEntries.length === 0 ? (
@@ -378,6 +394,7 @@ function App() {
     </>
   );
 }
+
 //▲▲ Appコンポーネントおわり
 
 export default App;
